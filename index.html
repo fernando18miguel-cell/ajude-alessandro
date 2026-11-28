@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajude o Alessandro Lucas</title>
+<meta name="description" content="Tais Oliveira, mãe solo do Alessandro Lucas, perdeu a casa na enchente do Paraná enquanto o filho faz quimioterapia. Doe por PIX direto para ela.">
+<meta property="og:title" content="Ajude o Alessandro Lucas a recomeçar">
+<meta property="og:description" content="Ele faz quimioterapia, e a enchente no Paraná levou a casa da família. Doe por PIX direto para a mãe dele.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E3A40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#F2F6F6;
+  --paper:#FFFFFF;
+  --ink:#132A2E;
+  --ink-soft:#4A6166;
+  --water:#16525A;
+  --water-deep:#0E3A40;
+  --gold:#E9A92B;
+  --gold-hover:#F5BC45;
+  --gold-soft:#FBEFD5;
+  --line:#D5E1E2;
+  --ok:#2F7D5B;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --text:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--ink);font:18px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--water)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:16px}
+.section-lead{color:var(--ink-soft);font-size:1.12rem;max-width:36em;margin-bottom:36px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:700;font-size:1.05rem;text-decoration:none;border:0;border-radius:12px;padding:16px 28px;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--gold-hover)}
+.btn:active{transform:scale(.98)}
+.btn-ghost{background:transparent;color:var(--water);box-shadow:inset 0 0 0 2px var(--water)}
+.btn-ghost:hover{background:var(--water);color:#fff}
+.btn-light{background:rgba(255,255,255,.12);color:#fff}
+.btn-light:hover{background:rgba(255,255,255,.22)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- topo fixo ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(242,246,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar.scrolled{border-color:var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--water);text-decoration:none}
+.brand svg{width:18px;height:26px}
+.topnav{display:flex;align-items:center;gap:24px}
+.topnav a{color:var(--ink-soft);text-decoration:none;font-size:.95rem}
+.topnav a:hover{color:var(--ink)}
+.topnav .btn{padding:10px 18px;font-size:.95rem;color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:48px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+.portrait{max-width:340px;justify-self:end;width:100%}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.2rem);font-weight:800;margin-bottom:22px}
+.hero h1 .quiet{display:block;color:var(--water);font-weight:500;font-size:.52em;letter-spacing:-.01em;margin-top:14px;line-height:1.25}
+.hero .lead{font-size:1.18rem;color:var(--ink-soft);max-width:34em;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.portrait-frame{aspect-ratio:4/5;border-radius:28px 28px 28px 120px;background:#C9D8DA center/cover;display:grid;place-items:center;color:var(--ink-soft);text-align:center;padding:24px;font-size:.95rem;box-shadow:16px 16px 0 var(--gold)}
+.portrait figcaption{margin-top:28px;font-size:.92rem;color:var(--ink-soft)}
+
+.goal{margin-top:40px;max-width:540px}
+.goal-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.goal-row strong{font-family:var(--display);font-size:2.1rem;font-weight:800;font-variant-numeric:tabular-nums}
+.goal-row span{color:var(--ink-soft)}
+.track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width 1.6s var(--ease)}
+.goal-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:var(--ink-soft);font-size:.88rem}
+
+/* ---------- carta ---------- */
+.letter-sec{background:var(--paper);padding:96px 0}
+.letter{max-width:640px;margin:0 auto}
+.letter p{margin-bottom:22px;font-size:1.15rem;line-height:1.75}
+.letter p.opening{font-size:1.35rem;line-height:1.55;color:var(--water-deep)}
+.diag{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 28px}
+.diag span{box-shadow:inset 0 0 0 1.5px var(--water);color:var(--water);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:700}
+.diag span.pending{box-shadow:inset 0 0 0 1.5px var(--ink-soft);color:var(--ink-soft);border:1.5px dashed transparent}
+.signature{margin-top:36px}
+.signature b{display:block;font-family:Caveat,cursive;font-size:2.7rem;color:var(--water);line-height:1}
+.signature span{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- doação interativa ---------- */
+.donate{background:var(--water-deep);color:#fff;padding:96px 0}
+.donate h2{color:#fff}
+.donate .section-lead{color:#C3D6D8}
+.donate-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.amount{background:rgba(255,255,255,.07);border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);color:#fff;border-radius:14px;padding:16px 10px;cursor:pointer;font:800 1.3rem var(--display);font-variant-numeric:tabular-nums;transition:background .15s,box-shadow .15s,color .15s}
+.amount:hover{background:rgba(255,255,255,.14)}
+.amount[aria-pressed="true"]{background:var(--gold);color:var(--ink);box-shadow:none}
+.custom{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);border-radius:14px;padding:0 16px;margin-bottom:24px;transition:box-shadow .15s}
+.custom:focus-within{box-shadow:inset 0 0 0 2px var(--gold)}
+.custom span{font-weight:700;color:#C3D6D8}
+.custom input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:700 1.2rem var(--text);padding:16px 0}
+.custom input::placeholder{color:#8FAAAD;font-weight:400}
+
+.impact{background:rgba(255,255,255,.06);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:20px 22px;min-height:112px}
+.impact small{display:block;color:#C3D6D8;font-size:.9rem;margin-bottom:4px}
+.impact p{font-size:1.2rem;line-height:1.45}
+.impact p.swap{animation:swap .35s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.steps{list-style:none;counter-reset:s;margin-top:32px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;margin-bottom:16px;color:#E3EDEE}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:rgba(233,169,43,.18);color:var(--gold);font:800 .95rem var(--display);display:grid;place-items:center}
+.steps b{color:#fff}
+
+.pix-card{background:var(--paper);color:var(--ink);border-radius:24px;padding:28px;position:sticky;top:88px}
+.pix-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.pix-head h3{font-size:1.4rem;font-weight:800}
+.pix-head strong{font:800 1.4rem var(--display);color:var(--water);font-variant-numeric:tabular-nums}
+.qr-box{width:220px;height:220px;margin:0 auto 18px;display:grid;place-items:center;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:10px}
+.qr-box img,.qr-box canvas{width:200px!important;height:200px!important}
+.qr-box.empty{box-shadow:inset 0 0 0 2px var(--line);color:var(--ink-soft);font-size:.88rem;text-align:center;padding:20px}
+.kv{display:grid;grid-template-columns:72px 1fr;gap:4px 14px;margin-bottom:16px;font-size:.98rem}
+.kv dt{color:var(--ink-soft)}
+.kv dd{font-weight:700;word-break:break-all}
+.copy-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.copy-row .btn{padding:14px 10px;font-size:.95rem}
+.toast{min-height:1.6em;margin-top:10px;text-align:center;font-weight:700;color:var(--ok)}
+.warn{margin-top:14px;background:var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.wa{margin-top:16px;width:100%}
+
+/* ---------- mochila interativa ---------- */
+.kit{padding:96px 0}
+.kit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.kit-score{position:sticky;top:96px}
+.ring{width:180px;height:180px;margin:8px 0 20px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease),stroke .3s}
+.ring.done .fg{stroke:var(--ok)}
+.ring-label{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-label b{display:block;font:800 2.6rem var(--display);line-height:1;font-variant-numeric:tabular-nums}
+.ring-label span{font-size:.85rem;color:var(--ink-soft)}
+.kit-verdict{font-size:1.1rem;margin-bottom:24px;min-height:3.2em}
+
+.kit-groups{display:flex;flex-direction:column;gap:28px}
+.kit-group h3{font-size:1.15rem;font-weight:700;margin-bottom:10px;color:var(--water)}
+.check{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(--paper);border-radius:12px;margin-bottom:8px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,background .15s}
+.check:hover{box-shadow:inset 0 0 0 1.5px var(--water)}
+.check input{appearance:none;width:24px;height:24px;flex:none;border-radius:7px;box-shadow:inset 0 0 0 2px var(--ink-soft);margin-top:1px;display:grid;place-items:center;cursor:pointer;transition:background .15s,box-shadow .15s}
+.check input::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) scale(0);margin-top:-3px;transition:transform .15s var(--ease)}
+.check input:checked{background:var(--ok);box-shadow:none}
+.check input:checked::after{transform:rotate(-45deg) scale(1)}
+.check:has(input:checked){background:#EEF6F1}
+.check span small{display:block;color:var(--ink-soft);font-size:.88rem}
+
+/* ---------- presente ---------- */
+.gift{background:var(--gold-soft);padding:88px 0}
+.gift-grid{display:grid;grid-template-columns:240px 1fr;gap:64px;align-items:center}
+.book{aspect-ratio:3/4;border-radius:6px 16px 16px 6px;background:var(--water);color:#fff;padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 10px 0 0 var(--water-deep),0 24px 40px -18px rgba(14,58,64,.6);transform:rotate(-3deg);transition:transform .4s var(--ease)}
+.book:hover{transform:rotate(0) translateY(-6px)}
+.book svg{width:44px}
+.book b{font:800 1.5rem/1.05 var(--display)}
+.book small{color:var(--gold);font-weight:700}
+.gift ul{list-style:none;margin:18px 0 30px}
+.gift li{padding-left:28px;position:relative;margin-bottom:8px}
+.gift li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+
+/* ---------- transparência ---------- */
+.trust{background:var(--paper);padding:96px 0}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.trust h3{font-size:1.3rem;font-weight:700;margin:24px 0 8px}
+.trust h3:first-of-type{margin-top:0}
+.trust p{color:var(--ink-soft)}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.totals div{background:var(--mist);border-radius:14px;padding:16px}
+.totals small{color:var(--ink-soft);font-size:.88rem}
+.totals b{display:block;font:800 1.5rem var(--display);font-variant-numeric:tabular-nums}
+.timeline{list-style:none;border-left:3px solid var(--gold);padding-left:24px}
+.timeline li{position:relative;padding-bottom:22px}
+.timeline li::before{content:"";position:absolute;left:-32px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--gold)}
+.timeline li.out::before{background:var(--gold)}
+.timeline time{display:block;font-size:.86rem;color:var(--ink-soft)}
+.timeline .val{font-weight:700;color:var(--water)}
+.timeline li.out .val{color:#A0561B}
+
+/* ---------- compartilhar ---------- */
+.share{background:var(--water);color:#fff;padding:72px 0;text-align:center}
+.share h2{color:#fff}
+.share p{color:#D3E3E5;max-width:32em;margin:0 auto 28px}
+.share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* ---------- faq ---------- */
+.faq{padding:96px 0 120px}
+details{border-bottom:1px solid var(--line)}
+summary{font:700 1.15rem var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--water);font-size:1.6rem;line-height:1;transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+.faq-body{overflow:hidden;color:var(--ink-soft);padding-bottom:20px}
+
+footer{background:var(--ink);color:#A9BDC0;padding:40px 0;font-size:.95rem}
+footer b{color:#fff}
+
+.mobile-bar{display:none}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .topnav a:not(.btn){display:none}
+  .hero{padding:24px 0 56px}
+  .hero-grid,.donate-grid,.kit-grid,.trust-grid{grid-template-columns:1fr;gap:36px}
+  .portrait{order:-1;max-width:220px;justify-self:start}
+  .portrait-frame{aspect-ratio:1/1;border-radius:20px 20px 20px 60px;box-shadow:8px 8px 0 var(--gold);font-size:.8rem;padding:12px}
+  .portrait figcaption{margin-top:18px}
+  .pix-card,.kit-score{position:static}
+  .gift-grid{grid-template-columns:1fr;gap:40px}
+  .book{max-width:190px}
+  .letter-sec,.donate,.kit,.gift,.trust,.faq{padding:64px 0}
+  .faq{padding-bottom:110px}
+  footer{padding-bottom:110px}
+  .ring{width:150px;height:150px}
+  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);gap:12px;align-items:center;transform:translateY(110%);transition:transform .3s var(--ease)}
+  .mobile-bar.show{transform:none}
+  .mobile-bar .btn{flex:1;padding:14px}
+  .mobile-bar span{font-size:.85rem;color:var(--ink-soft);line-height:1.25}
+}
+@media (max-width:420px){
+  .amounts{grid-template-columns:repeat(2,1fr)}
+  .copy-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ribbon" viewBox="0 0 24 34"><path d="M12 2c-4 0-6 3-6 6 0 3 2 6 4 9L3 32l5 1 4-7 4 7 5-1-7-15c2-3 4-6 4-9 0-3-2-6-6-6zm0 4c1.6 0 2.4 1 2.4 2.4 0 1.5-1 3.3-2.4 5.3-1.4-2-2.4-3.8-2.4-5.3C9.6 7 10.4 6 12 6z" fill="#E9A92B"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2 0 .9.4 1.8.9 2.5 1.1 1.6 2.5 2.9 4.2 3.7.6.3 1.1.4 1.6.5.6.1 1.2.1 1.7-.1.5-.2 1.2-.7 1.3-1.2.1-.4.1-.8 0-.9l-.4-.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+</svg>
+
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><svg><use href="#i-ribbon"/></svg> Ajude o Alessandro</a>
+    <nav class="topnav" aria-label="Seções">
+      <a href="#carta">A história</a>
+      <a href="#mochila">Mochila</a>
+      <a href="#contas">Prestação de contas</a>
+      <a href="#doar" class="btn">Doar por PIX</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Meu filho faz quimioterapia. A enchente levou a nossa casa.
+        <span class="quiet">Eu sou a Tais, mãe solo do Alessandro Lucas, e estou pedindo ajuda.</span></h1>
+      <p class="lead">As chuvas em <span data-bind="city">[CIDADE]</span>, no Paraná, destruíram tudo o que conquistamos numa vida inteira. O tratamento do Alessandro não pode parar.</p>
+      <div class="hero-actions">
+        <a href="#doar" class="btn">Doar por PIX</a>
+        <a href="#carta" class="btn btn-ghost">Ler a nossa história</a>
+      </div>
+      <div class="goal" aria-label="Progresso da arrecadação">
+        <div class="goal-row"><strong id="g-raised">R$ 0</strong><span>de <span id="g-goal">R$ 0</span></span></div>
+        <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="g-track"><i id="g-bar"></i></div>
+        <div class="goal-meta"><span id="g-pct">0% da meta</span><span id="g-updated">Atualizado a partir dos extratos</span></div>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="portrait-frame" id="hero-photo" role="img" aria-label="Foto do Alessandro Lucas">Foto do Alessandro<br>(autorizada pela Tais)</div>
+      <figcaption>Alessandro Lucas<span id="age-cap"></span>.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="letter-sec" id="carta">
+    <article class="letter">
+      <h2>Uma carta da Tais</h2>
+      <div class="diag" aria-label="Diagnósticos">
+        <span>Leucemia, em quimioterapia</span>
+        <span>Diabetes tipo 2</span>
+        <span class="pending">[Confirmar no laudo]</span>
+      </div>
+      <p class="opening">Meu nome é Tais Oliveira, e sou mãe solo do Alessandro Lucas.</p>
+      <p>O Alessandro tem leucemia e faz quimioterapia. Junto com o tratamento, ele convive com diabetes tipo 2 e [CONFIRMAR NO LAUDO]. Cada semana é feita de consultas, exames e cuidado redobrado com a alimentação.</p>
+      <p>Como se isso não bastasse, as chuvas que atingiram <span data-bind="city">[CIDADE]</span> destruíram tudo o que levamos uma vida inteira para conquistar. [Contar o que foi perdido e onde vocês estão agora.]</p>
+      <p>Sei que muita gente desconfia de campanhas na internet, por causa de tantos casos falsos. Por isso, o PIX está no meu nome, os laudos estão disponíveis e vou mostrar aqui cada real que for usado.</p>
+      <p>Se puder ajudar com qualquer valor, ou apenas compartilhar, já faz diferença para nós. Obrigada de coração.</p>
+      <div class="signature"><b>Tais Oliveira</b><span>mãe do Alessandro Lucas</span></div>
+    </article>
+  </section>
+
+  <section class="donate" id="doar">
+    <div class="wrap donate-grid">
+      <div>
+        <h2>Escolha quanto doar</h2>
+        <p class="section-lead">O PIX cai direto na conta da Tais. Escolha um valor e o QR Code já sai pronto com ele.</p>
+
+        <div class="amounts" id="amounts" role="group" aria-label="Valores sugeridos"></div>
+        <label class="custom">
+          <span>R$</span>
+          <input id="custom" type="text" inputmode="decimal" placeholder="Outro valor" aria-label="Outro valor em reais">
+        </label>
+
+        <div class="impact" aria-live="polite">
+          <small id="impact-label">Com R$ 50 você paga</small>
+          <p id="impact-text">o transporte de ida e volta para uma sessão de quimioterapia.</p>
+        </div>
+
+        <ol class="steps">
+          <li><span><b>Escaneie o QR Code</b> ou copie o código PIX.</span></li>
+          <li><span><b>Confira o nome</b> no seu banco: tem que ser <b data-bind="pix.name">[NOME DA TITULAR]</b>.</span></li>
+          <li><span><b>Mande o comprovante</b> no WhatsApp e receba o guia Mochila de Emergência.</span></li>
+        </ol>
+      </div>
+
+      <aside class="pix-card" aria-label="Dados do PIX">
+        <div class="pix-head"><h3>PIX</h3><strong id="pix-amount">R$ 50</strong></div>
+        <div class="qr-box" id="qr" aria-label="QR Code do PIX"></div>
+        <dl class="kv">
+          <dt>Titular</dt><dd data-bind="pix.name">[NOME DA TITULAR]</dd>
+          <dt>Banco</dt><dd data-bind="pix.bank">[BANCO]</dd>
+          <dt>Chave</dt><dd data-bind="pix.key">[CHAVE PIX]</dd>
+        </dl>
+        <div class="copy-row">
+          <button class="btn" type="button" id="copy-code"><svg><use href="#i-copy"/></svg>Copiar código</button>
+          <button class="btn btn-ghost" type="button" id="copy-key">Copiar chave</button>
+        </div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <p class="warn">Se o nome no seu banco for diferente de <b data-bind="pix.name">[NOME DA TITULAR]</b>, não envie. Pode ser uma cópia falsa desta página.</p>
+        <a class="btn btn-ghost wa" id="wa-receipt" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar comprovante</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="kit" id="mochila">
+    <div class="wrap kit-grid">
+      <div class="kit-score">
+        <h2>Se a água subisse hoje, você estaria pronto?</h2>
+        <p class="section-lead">Numa enchente, muitas famílias têm só minutos para sair de casa. Marque o que você já tem separado.</p>
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ring-fg" cx="60" cy="60" r="52"/></svg>
+          <div class="ring-label"><div><b id="ring-num">0</b><span>de <span id="ring-total">0</span> itens</span></div></div>
+        </div>
+        <p class="kit-verdict" id="verdict" aria-live="polite"></p>
+        <a href="#presente" class="btn btn-ghost">Ver o guia completo</a>
+      </div>
+      <div class="kit-groups" id="kit-groups"></div>
+    </div>
+  </section>
+
+  <section class="gift" id="presente">
+    <div class="wrap gift-grid">
+      <div class="book" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#E9A92B" stroke-width="3" stroke-linejoin="round"><path d="M14 16v-4a10 10 0 0 1 20 0v4"/><rect x="8" y="16" width="32" height="26" rx="6"/><path d="M8 26h32M20 26v5h8v-5"/></svg>
+        <b>Mochila de Emergência</b>
+        <small>O que levar quando a água sobe</small>
+      </div>
+      <div>
+        <h2>O guia completo, de presente para quem doar</h2>
+        <p>Um PDF feito a partir do que a Tais e o Alessandro viveram, para que outras famílias não sejam pegas de surpresa.</p>
+        <ul>
+          <li>Checklist da mochila para crianças, idosos, pets e quem toma remédio contínuo</li>
+          <li>Como proteger documentos, receitas e laudos médicos da água</li>
+          <li>Plano da família: rota de saída, ponto de encontro e contatos</li>
+          <li>O que fazer nas primeiras 72 horas depois da enchente</li>
+          <li>Limpeza segura da casa e prevenção de leptospirose</li>
+          <li>Benefícios em caso de calamidade, como o saque do FGTS</li>
+        </ul>
+        <a href="#doar" class="btn">Doar e receber o guia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" id="contas">
+    <div class="wrap trust-grid">
+      <div>
+        <h2>Transparência</h2>
+        <h3>Quem organiza</h3>
+        <p>A própria Tais<span id="supporter-line"></span>. O dinheiro não passa por mais ninguém.</p>
+        <h3>Comprovação</h3>
+        <p>Laudo médico com os dados pessoais cobertos e fotos da casa depois da enchente.</p>
+        <p style="margin-top:12px"><a href="#" id="proof-link" target="_blank" rel="noopener">Ver laudo e fotos</a></p>
+      </div>
+      <div>
+        <h3>Prestação de contas</h3>
+        <div class="totals">
+          <div><small>Recebido</small><b id="t-in">R$ 0</b></div>
+          <div><small>Já usado</small><b id="t-out">R$ 0</b></div>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="share">
+    <div class="wrap">
+      <h2>Não pode doar agora? Compartilhe.</h2>
+      <p>Cada pessoa que vê esta página é mais uma chance para o Alessandro.</p>
+      <div class="share-actions">
+        <a class="btn" id="share-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar no WhatsApp</a>
+        <button class="btn btn-light" type="button" id="share-native"><svg><use href="#i-share"/></svg>Compartilhar</button>
+        <button class="btn btn-light" type="button" id="share-copy"><svg><use href="#i-copy"/></svg>Copiar link</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap narrow">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Como sei que a campanha é real?</summary><div class="faq-body">O PIX está no nome da Tais, mãe do Alessandro. O laudo e as fotos estão disponíveis nesta página, e cada gasto aparece na prestação de contas.</div></details>
+      <details><summary>Por que não usar uma vaquinha online?</summary><div class="faq-body">A Tais preferiu receber direto na conta dela, sem taxa de plataforma, e mostrar aqui cada real que entra e sai.</div></details>
+      <details><summary>O QR Code já vem com o valor?</summary><div class="faq-body">Sim. Ao escolher um valor, o QR Code e o código copia e cola são gerados com ele. Você ainda pode mudar o valor no app do banco antes de confirmar.</div></details>
+      <details><summary>Posso ajudar sem dinheiro?</summary><div class="faq-body">Sim. Compartilhe esta página, ou fale no WhatsApp para doar roupas, móveis ou eletrodomésticos.</div></details>
+      <details><summary>Como recebo o guia Mochila de Emergência?</summary><div class="faq-body">Mande o comprovante do PIX no WhatsApp e receba o PDF por lá.</div></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Campanha solidária independente</b> da família de Tais Oliveira e Alessandro Lucas. Contato: <span data-bind="contact">[WHATSAPP / E-MAIL]</span>.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobile-bar">
+  <span id="mb-text">Ajude o Alessandro</span>
+  <a href="#doar" class="btn">Doar por PIX</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO DA CAMPANHA
+   Edite só este arquivo para atualizar a página.
+   ========================================================== */
+window.CAMPAIGN = {
+  // Família
+  motherName: "Tais Oliveira",
+  childName: "Alessandro Lucas",
+  childAge: "",            // ex: "9"
+  city: "",                // ex: "União da Vitória"
+
+  // Meta (atualize "raised" a partir dos extratos)
+  goal: 30000,
+  raised: 0,
+  donors: 0,
+  updatedAt: "",           // ex: "27/11/2026"
+
+  // PIX: o QR Code e o "copia e cola" são gerados sozinhos
+  pix: {
+    key: "",               // CPF, celular (+55...), e-mail ou chave aleatória
+    name: "",              // nome da titular como aparece no banco
+    bank: "",
+    city: ""               // cidade da titular (sem acento tudo bem)
+  },
+
+  // Valores sugeridos e o que cada um paga
+  amounts: [
+    { value: 20,   impact: "um dia de remédios e insumos para a diabetes do Alessandro" },
+    { value: 50,   impact: "o transporte de ida e volta para uma sessão de quimioterapia" },
+    { value: 100,  impact: "uma semana de alimentação adequada para a dieta dele" },
+    { value: 150,  impact: "a compra do mês com o que a dieta do Alessandro exige" },
+    { value: 500,  impact: "uma parte do aluguel de uma casa segura, longe da área alagada" },
+    { value: 1500, impact: "uma geladeira para guardar a insulina e uma cama para recomeçar" }
+  ],
+
+  // Imagens (coloque os arquivos na pasta assets/img)
+  heroImage: "",           // ex: "assets/img/alessandro.jpg"
+  proofLink: "",           // link da pasta com laudo e fotos
+
+  // Contato
+  whatsapp: "",            // só números, ex: 5541999999999
+  supporter: "",           // nome de quem ajuda na divulgação
+  contact: "",
+
+  // Prestação de contas: "in" = entrada, "out" = gasto
+  ledger: [
+    // { date: "27/11/2026", type: "in",  amount: 0,   text: "Campanha lançada." },
+    // { date: "29/11/2026", type: "out", amount: 380, text: "Remédios da semana (nota fiscal no link de comprovação)." }
+  ]
+};
+
+</script>
+<script>
+/* Gera o código PIX "copia e cola" (BR Code / padrão EMV do Banco Central). */
+(function () {
+  const field = (id, value) => id + String(value.length).padStart(2, "0") + value;
+
+  const clean = (str, max) =>
+    String(str || "")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^A-Za-z0-9 ]/g, "")
+      .toUpperCase().trim().slice(0, max);
+
+  function crc16(payload) {
+    let crc = 0xffff;
+    for (let i = 0; i < payload.length; i++) {
+      crc ^= payload.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) {
+        crc = crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1;
+        crc &= 0xffff;
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4, "0");
+  }
+
+  /**
+   * @param {{key:string,name:string,city:string,amount?:number,txid?:string}} opts
+   * @returns {string} código PIX copia e cola
+   */
+  function pixPayload({ key, name, city, amount, txid = "***" }) {
+    const account = field("00", "br.gov.bcb.pix") + field("01", key.trim());
+    let payload =
+      field("00", "01") +
+      field("26", account) +
+      field("52", "0000") +
+      field("53", "986") +
+      (amount > 0 ? field("54", amount.toFixed(2)) : "") +
+      field("58", "BR") +
+      field("59", clean(name, 25) || "DOADOR") +
+      field("60", clean(city, 15) || "BRASIL") +
+      field("62", field("05", txid));
+    payload += "6304";
+    return payload + crc16(payload);
+  }
+
+  window.pixPayload = pixPayload;
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const C = window.CAMPAIGN;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const brl = (v, cents = false) =>
+    v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sem storage */ } }
+  };
+
+  /* ---------- textos vindos do config ---------- */
+  $$("[data-bind]").forEach(el => {
+    const v = get(C, el.dataset.bind);
+    if (v) el.textContent = v;
+  });
+  if (C.childAge) $("#age-cap").textContent = ", " + C.childAge + " anos";
+  if (C.supporter) $("#supporter-line").textContent = ", com ajuda de " + C.supporter + " na divulgação";
+  if (C.heroImage) {
+    const p = $("#hero-photo");
+    p.textContent = "";
+    p.style.backgroundImage = `url("${C.heroImage}")`;
+  }
+  if (C.proofLink) $("#proof-link").href = C.proofLink;
+
+  /* ---------- meta com contador animado ---------- */
+  const pct = C.goal > 0 ? Math.min(100, (C.raised / C.goal) * 100) : 0;
+  $("#g-goal").textContent = brl(C.goal);
+  $("#g-track").setAttribute("aria-valuenow", Math.round(pct));
+  $("#g-pct").textContent = Math.round(pct) + "% da meta" + (C.donors ? " · " + C.donors + " doações" : "");
+  if (C.updatedAt) $("#g-updated").textContent = "Atualizado em " + C.updatedAt;
+
+  function countUp(el, to, ms = 1600) {
+    if (reduceMotion || to === 0) { el.textContent = brl(to); return; }
+    const start = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - start) / ms);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = brl(Math.round(to * eased));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(() => setTimeout(() => {
+    $("#g-bar").style.width = pct + "%";
+    countUp($("#g-raised"), C.raised);
+  }, 250));
+  if (C.raised > 0) $("#mb-text").textContent = brl(C.raised) + " de " + brl(C.goal);
+
+  /* ---------- topo e barra do celular ---------- */
+  const topbar = $("#topbar");
+  const mobileBar = $("#mobile-bar");
+  const donateSec = $("#doar");
+  let donateVisible = false;
+  new IntersectionObserver(([e]) => { donateVisible = e.isIntersecting; onScroll(); }, { threshold: 0.15 }).observe(donateSec);
+  function onScroll() {
+    const y = scrollY;
+    topbar.classList.toggle("scrolled", y > 10);
+    mobileBar.classList.toggle("show", y > 500 && !donateVisible);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- doação: valores, impacto, QR ---------- */
+  const amountsEl = $("#amounts");
+  const customEl = $("#custom");
+  const qrEl = $("#qr");
+  const pixReady = Boolean(C.pix.key);
+  let current = 50;
+  let currentCode = "";
+
+  C.amounts.forEach(a => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "amount";
+    b.textContent = brl(a.value);
+    b.dataset.value = a.value;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => { customEl.value = ""; select(a.value); });
+    amountsEl.appendChild(b);
+  });
+
+  customEl.addEventListener("input", () => {
+    const v = parseFloat(customEl.value.replace(/\./g, "").replace(",", "."));
+    customEl.value = customEl.value.replace(/[^\d,.]/g, "");
+    if (v > 0) select(Math.round(v * 100) / 100, true);
+  });
+
+  function impactFor(value) {
+    const sorted = [...C.amounts].sort((a, b) => a.value - b.value);
+    const exact = sorted.find(a => a.value === value);
+    if (exact) return exact.impact;
+    const below = sorted.filter(a => a.value <= value).pop();
+    if (below) {
+      const times = Math.floor(value / below.value);
+      return times > 1 && below.value < 200
+        ? `${times} vezes ${below.impact}`
+        : below.impact;
+    }
+    return "um pedaço do recomeço do Alessandro. Todo valor soma";
+  }
+
+  function select(value, fromCustom = false) {
+    current = value;
+    $$(".amount", amountsEl).forEach(b => b.setAttribute("aria-pressed", String(!fromCustom && +b.dataset.value === value)));
+    $("#pix-amount").textContent = brl(value, value % 1 !== 0);
+    $("#impact-label").textContent = "Com " + brl(value, value % 1 !== 0) + " você paga";
+    const p = $("#impact-text");
+    p.textContent = impactFor(value) + ".";
+    if (!reduceMotion) { p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); }
+    renderQR();
+  }
+
+  let qrTimer;
+  function renderQR() {
+    clearTimeout(qrTimer);
+    qrTimer = setTimeout(() => {
+      qrEl.innerHTML = "";
+      if (!pixReady) {
+        qrEl.classList.add("empty");
+        qrEl.textContent = "Coloque a chave PIX em assets/js/config.js para gerar o QR Code.";
+        currentCode = "";
+        return;
+      }
+      qrEl.classList.remove("empty");
+      currentCode = window.pixPayload({ key: C.pix.key, name: C.pix.name, city: C.pix.city || C.city, amount: current });
+      if (window.QRCode) {
+        new QRCode(qrEl, { text: currentCode, width: 200, height: 200, colorDark: "#132A2E", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+      } else {
+        qrEl.classList.add("empty");
+        qrEl.textContent = "Não foi possível desenhar o QR Code. Use o botão Copiar código.";
+      }
+    }, 120);
+  }
+
+  const toast = $("#toast");
+  let toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast.textContent = ""), 3500);
+  }
+  async function copy(text, okMsg) {
+    try { await navigator.clipboard.writeText(text); say(okMsg); }
+    catch {
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy"); ta.remove();
+      say(ok ? okMsg : "Não foi possível copiar. Selecione o texto manualmente.");
+    }
+  }
+  $("#copy-code").addEventListener("click", () =>
+    currentCode ? copy(currentCode, "Código copiado. Cole em PIX copia e cola no seu banco.") : say("A chave PIX ainda não foi configurada."));
+  $("#copy-key").addEventListener("click", () =>
+    pixReady ? copy(C.pix.key, "Chave copiada.") : say("A chave PIX ainda não foi configurada."));
+
+  if (C.whatsapp) {
+    $("#wa-receipt").href = `https://wa.me/${C.whatsapp}?text=` +
+      encodeURIComponent(`Oi, Tais! Fiz uma doação para o ${C.childName} e quero receber o guia Mochila de Emergência. Segue o comprovante:`);
+  } else {
+    $("#wa-receipt").addEventListener("click", e => { e.preventDefault(); say("O WhatsApp ainda não foi configurado."); });
+  }
+
+  select(50);
+
+  /* ---------- mochila interativa ---------- */
+  const KIT = [
+    { group: "Documentos e saúde", items: [
+      ["RG, CPF e certidões em saco plástico fechado", "Fotografe tudo e guarde também na nuvem"],
+      ["Receitas, laudos e cartão do SUS", "Essencial para continuar qualquer tratamento"],
+      ["Remédios de uso contínuo para 7 dias", "Insulina vai em bolsa térmica, sem encostar no gelo"],
+      ["Kit de primeiros socorros", "Curativos, soro fisiológico, analgésico e termômetro"]
+    ]},
+    { group: "Água, comida e luz", items: [
+      ["Água potável para 3 dias", "Cerca de 4 litros por pessoa por dia"],
+      ["Comida que não estraga", "Enlatados com abridor, barras, castanhas"],
+      ["Lanterna e pilhas reserva", "Evite velas: risco de incêndio"],
+      ["Carregador portátil cheio", "E um cabo para cada celular da casa"]
+    ]},
+    { group: "Proteção e contato", items: [
+      ["Capa de chuva, botas e luvas", "Evitam o contato com água contaminada"],
+      ["Muda de roupa e manta térmica", "Em saco plástico, para continuar seca"],
+      ["Apito e lista de contatos no papel", "O celular pode descarregar ou molhar"],
+      ["Dinheiro trocado", "Maquininha e PIX podem parar sem energia"]
+    ]}
+  ];
+  const saved = store.get("kit-checks") || [];
+  const groupsEl = $("#kit-groups");
+  let total = 0;
+  KIT.forEach(g => {
+    const wrap = document.createElement("div");
+    wrap.className = "kit-group";
+    wrap.innerHTML = `<h3>${g.group}</h3>`;
+    g.items.forEach(([title, hint]) => {
+      const id = "k" + total++;
+      const label = document.createElement("label");
+      label.className = "check";
+      label.innerHTML = `<input type="checkbox" id="${id}" ${saved.includes(id) ? "checked" : ""}><span>${title}<small>${hint}</small></span>`;
+      wrap.appendChild(label);
+    });
+    groupsEl.appendChild(wrap);
+  });
+
+  const ringFg = $("#ring-fg");
+  const R = 52, CIRC = 2 * Math.PI * R;
+  ringFg.style.strokeDasharray = CIRC;
+  $("#ring-total").textContent = total;
+
+  function updateKit() {
+    const checked = $$("input:checked", groupsEl).map(i => i.id);
+    store.set("kit-checks", checked);
+    const n = checked.length, ratio = n / total;
+    ringFg.style.strokeDashoffset = CIRC * (1 - ratio);
+    $("#ring-num").textContent = n;
+    $("#ring").classList.toggle("done", n === total);
+    $("#verdict").textContent =
+      n === 0 ? "Comece pelos documentos e pelos remédios. São as coisas mais difíceis de recuperar." :
+      ratio < 0.5 ? "Você tem o começo. Falta o básico para passar os primeiros 3 dias fora de casa." :
+      ratio < 1 ? "Quase lá. O guia completo mostra como montar o resto em uma tarde." :
+      "Sua mochila está pronta. Agora mostre para alguém da sua família onde ela fica.";
+  }
+  groupsEl.addEventListener("change", updateKit);
+  updateKit();
+
+  /* ---------- prestação de contas ---------- */
+  const tl = $("#timeline");
+  let tin = 0, tout = 0;
+  if (C.ledger.length === 0) {
+    tl.innerHTML = `<li><time>${C.updatedAt || "Em breve"}</time>As primeiras entradas e gastos aparecem aqui assim que a campanha começar.</li>`;
+  } else {
+    C.ledger.forEach(e => {
+      if (e.type === "out") tout += e.amount; else tin += e.amount;
+      const li = document.createElement("li");
+      if (e.type === "out") li.className = "out";
+      const val = e.amount ? ` <span class="val">${e.type === "out" ? "−" : "+"} ${brl(e.amount, true)}</span>` : "";
+      li.innerHTML = `<time>${e.date}</time>${e.text}${val}`;
+      tl.appendChild(li);
+    });
+  }
+  $("#t-in").textContent = brl(tin || C.raised);
+  $("#t-out").textContent = brl(tout);
+
+  /* ---------- compartilhar ---------- */
+  const shareText = `A Tais é mãe solo do ${C.childName}, que faz quimioterapia contra a leucemia. A enchente no Paraná levou a casa deles. Qualquer valor ajuda:`;
+  const pageUrl = location.href.split("#")[0];
+  $("#share-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + pageUrl);
+  $("#share-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(pageUrl); $("#share-copy").lastChild.textContent = "Link copiado"; }
+    catch { $("#share-copy").lastChild.textContent = "Copie o endereço do navegador"; }
+  });
+  const nativeBtn = $("#share-native");
+  if (navigator.share) {
+    nativeBtn.addEventListener("click", () => navigator.share({ title: document.title, text: shareText, url: pageUrl }).catch(() => {}));
+  } else {
+    nativeBtn.remove();
+  }
+
+  /* ---------- faq: só uma aberta por vez ---------- */
+  $$(".faq details").forEach(d => d.addEventListener("toggle", () => {
+    if (d.open) $$(".faq details").forEach(o => { if (o !== d) o.open = false; });
+  }));
+})();
+
+</script>
+</body>
+</html>
